@@ -3,19 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Landing Page</title>
+  <title>Smart Cloaked Landing Page</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 50px; text-align: center; background: #f4f4f4; }
-    .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,.1); }
-    .cta { display: inline-block; padding: 15px 30px; background: #007BFF; color: #fff; border-radius: 5px; font-size: 18px; text-decoration: none; margin-top: 20px; }
-    h1 { color: #333; }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      text-align: center;
+      background-color: #f4f4f4;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .cta {
+      padding: 15px 30px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .blog-content {
+      padding: 30px;
+      background: #f9f9f9;
+      border-left: 4px solid #007BFF;
+    }
+    h1 {
+      color: #333;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- For Humans -->
+  <div id="content" class="container">
     <h1>🚀 Welcome to Our Service!</h1>
     <p>Get started with our powerful features today.</p>
-    <a class="cta" href="https://shopbjp.com/products" target="_blank" rel="noopener">Get Started →</a>
+    <button id="cta" class="cta" href="https://shopbjp.com/products" target="_blank">Get Started →</button>
   </div>
+
+  <!-- For Bots -->
+  <div id="blogContent" class="blog-content" style="display: none;">
+    <h2>📘 Educational Blog: How AI Works</h2>
+    <p>Artificial Intelligence (AI) is a branch of computer science that aims to create software or machines that exhibit human-like intelligence. This includes learning, reasoning, problem-solving, perception, and language understanding.</p>
+    <p>Common AI techniques include:</p>
+    <ul>
+      <li>Machine Learning</li>
+      <li>Natural Language Processing</li>
+      <li>Computer Vision</li>
+      <li>Robotics</li>
+    </ul>
+    <p>AI is transforming industries — from healthcare to finance to entertainment. Stay updated with our latest insights.</p>
+  </div>
+
+  <!-- Cloaking Script -->
+  <script>
+    // Detect if user is a bot (server-side detection)
+    async function isBot() {
+      try {
+        const response = await fetch('/detect-bot');
+        const data = await response.text();
+        return data === 'bot';
+      } catch (e) {
+        // Fallback to client-side detection
+        const userAgent = navigator.userAgent.toLowerCase();
+        const isBotAgent = userAgent.includes('bot') ||
+                          userAgent.includes('crawl') ||
+                          userAgent.includes('slurp') ||
+                          userAgent.includes('spider') ||
+                          userAgent.includes('ia_archiver') ||
+                          userAgent.includes('msnbot') ||
+                          userAgent.includes('bingbot') ||
+                          userAgent.includes('googlebot') ||
+                          userAgent.includes('yandexbot') ||
+                          userAgent.includes('facebookexternalhit') ||
+                          userAgent.includes('twitterbot') ||
+                          userAgent.includes('redditbot') ||
+                          navigator.webdriver;
+
+        return isBotAgent;
+      }
+    }
+
+    // Run detection on page load
+    window.onload = async function() {
+      const isBotUser = await isBot();
+      if (isBotUser) {
+        document.getElementById('cta').style.display = 'none';
+        document.getElementById('blogContent').style.display = 'block';
+      } else {
+        document.getElementById('blogContent').style.display = 'none';
+        document.getElementById('cta').style.display = 'block';
+      }
+    };
+  </script>
 </body>
 </html>
